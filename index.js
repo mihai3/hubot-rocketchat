@@ -61,7 +61,10 @@ class AttachmentMessage extends TextMessage {
   }
 
   toString () {
-    return this.attachment
+    // Hubot stringifies messages when matching listeners; the attachment
+    // object itself cannot be coerced ("Cannot convert object to
+    // primitive value"), so expose the caption text instead
+    return this.text || '[attachment]'
   }
 }
 
